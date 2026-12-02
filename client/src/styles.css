@@ -56,8 +56,9 @@ a { color: var(--accent); text-underline-offset: .22em; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 .shell {
+  --panel-overlap: 30px;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) 30px minmax(350px, 1fr);
+  grid-template-columns: minmax(0, 1fr) var(--panel-overlap) minmax(0, 1fr);
   min-height: min(710px, calc(100svh - 72px));
   max-width: 1160px;
   margin-inline: auto;
@@ -76,7 +77,7 @@ a { color: var(--accent); text-underline-offset: .22em; }
   padding: 32px clamp(30px, 5vw, 72px) 34px;
   z-index: 1;
   background: var(--paper);
-  border-radius: 38px 0 0 38px;
+  border-radius: 38px;
 }
 
 .wordmark {
@@ -159,7 +160,7 @@ form { display: grid; gap: 16px; }
   grid-template-rows: auto 1fr;
   align-content: center;
   min-width: 0;
-  padding: clamp(36px, 5.3vw, 78px) clamp(48px, 6vw, 88px) 68px clamp(34px, 5vw, 72px);
+  padding: clamp(36px, 5.3vw, 78px) clamp(46px, 5.6vw, 80px) 68px;
   overflow: hidden;
   color: var(--art-ink);
   background: radial-gradient(ellipse at 60% 70%, #77404c, transparent 67%), var(--plum);
@@ -214,6 +215,15 @@ form { display: grid; gap: 16px; }
 .art-control:hover { background: #583342; }
 .art-control:focus-visible { outline-color: var(--art-ink); }
 
+@media (min-width: 768px) {
+  .shell[data-layout='signup'] .auth-card { transform: translateX(calc(var(--panel-overlap) - 100%)); }
+  .shell[data-layout='signup'] .art { transform: translateX(calc(100% - var(--panel-overlap))); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .auth-card, .art { transition: transform 360ms cubic-bezier(.22, .72, .25, 1); }
+  }
+}
+
 @media (max-width: 767px) {
   body { align-items: start; padding: 12px clamp(10px, 3vw, 20px) 20px; }
   .shell {
@@ -260,7 +270,7 @@ form { display: grid; gap: 16px; }
   .art[data-paused='true'] :is(.art-book, .art-shadow),
   .art[data-paused='true'] .art-light::after { animation-play-state: paused; }
 
-  .panel { animation: form-enter 360ms cubic-bezier(.2, .7, .3, 1) both; }
+  .panel { animation: panel-fade 220ms ease-out both; }
   .notice, .account { animation: form-enter 260ms ease-out both; }
   .rules li[data-met='true'] > svg { animation: check-in 240ms cubic-bezier(.18, .85, .34, 1.4) both; }
   .primary svg { transition: transform 180ms ease-out; }
@@ -286,6 +296,11 @@ form { display: grid; gap: 16px; }
   @keyframes form-enter {
     from { transform: translateY(8px); opacity: .64; }
     to { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes panel-fade {
+    from { opacity: .68; }
+    to { opacity: 1; }
   }
 
   @keyframes check-in {

@@ -16,6 +16,7 @@ Codex and I planned the work together before writing code. I shared the assignme
 
 - **Ask for a plan with observable outcomes.** Agreeing up front that a session had to survive refresh and become invalid after sign-out gave the API and UI the same acceptance criteria.
 - **Use review feedback to narrow the next iteration.** I asked Codex to propose a simple, fast plan for the curved layout and animated artwork before implementing it. We agreed on one illustration, one shared layout, and one CSS loop. That gave the design a clear focus and made the pause and reduced-motion behavior straightforward to test.
+- **Turn a reference into a testable interaction.** I brought a reference for the animated auth layout and used it to prompt Codex to make the artwork and form trade places when switching between sign-in and signup. I previewed the result locally. Codex then checked the edge cases in Chrome. The panels reversed correctly on desktop, the form faded while the panels stayed stacked at 320 px and 390 px, keyboard focus moved to the new heading, and reduced motion switched the layout instantly. Those checks passed.
 
 ## What changed during review
 

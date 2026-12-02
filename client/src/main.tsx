@@ -17,10 +17,22 @@ import artwork from './auth-art-booklet.webp';
 import './styles.css';
 
 function Frame({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
   const [artworkPaused, setArtworkPaused] = useState(false);
+  const panel = useRef<HTMLElement>(null);
+  const previousPath = useRef(pathname);
+
+  useEffect(() => {
+    const from = previousPath.current;
+    previousPath.current = pathname;
+    if ((from === '/signin' && pathname === '/signup') || (from === '/signup' && pathname === '/signin')) {
+      window.scrollTo(0, 0);
+      panel.current?.querySelector<HTMLElement>('#page-heading')?.focus({ preventScroll: true });
+    }
+  }, [pathname]);
 
   return (
-    <main className="shell">
+    <main className="shell" data-layout={pathname === '/signup' ? 'signup' : 'default'}>
       <aside className="art" data-paused={artworkPaused}>
         <p className="art-title">Turn what you know into training.</p>
         <div className="art-scene" aria-hidden="true">
@@ -39,7 +51,7 @@ function Frame({ children }: { children: ReactNode }) {
       </aside>
       <div className="auth-card">
         <div className="wordmark"><span className="brand-mark" aria-hidden="true">eg</span>Easygenerator</div>
-        <section className="panel" aria-labelledby="page-heading">{children}</section>
+        <section className="panel" key={pathname} ref={panel} aria-labelledby="page-heading">{children}</section>
       </div>
     </main>
   );
@@ -143,7 +155,7 @@ function AuthForm({ signup = false }: { signup?: boolean }) {
   return (
     <>
       <header>
-        <h1 id="page-heading">{heading}</h1>
+        <h1 id="page-heading" tabIndex={-1}>{heading}</h1>
         {registered && <p className="notice" role="status"><CheckIcon size={18} weight="bold" aria-hidden="true" />Account created. Sign in to continue.</p>}
       </header>
       <form ref={form} onSubmit={submit} noValidate aria-busy={pending}>
