@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.env*
+!.env.example
+Full_Stack_Test_Task.pdf
+*.log
+graphify-out/
+.local/
